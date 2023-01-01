@@ -1,0 +1,16 @@
+[Unit]
+Description=Cardwire Daemon
+After=dbus.service
+Wants=systemd-udev-settle.service
+After=systemd-udev-settle.service
+
+
+[Service]
+Type=dbus
+BusName=com.github.opengamingcollective.cardwire
+ExecStart=/usr/bin/cardwired
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
